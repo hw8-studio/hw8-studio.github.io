@@ -4,6 +4,7 @@
 @font-face{font-family:Tekst;src:url(fonts/sofia-sans-latin-ext-wght-normal.woff2);font-weight:1 1000;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF}
 @font-face{font-family:Tekst;src:url(fonts/sofia-sans-latin-wght-normal.woff2);font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193}
 @font-face{font-family:Piasta;src:url(fonts/anybody.woff2);font-weight:100 900}
+@font-face{font-family:Offcut;src:url(fonts/offcut.woff2)}
 @font-face{font-family:Kantport;src:url(fonts/kantport.woff2)}
 @font-face{font-family:Osnova;src:url(fonts/osnova.woff2)}
 @font-face{font-family:Fennivo;src:url(fonts/fennivo.woff2)}
@@ -40,7 +41,7 @@ h1{font-size:clamp(46px,6.3vw,104px);letter-spacing:-.012em}.sky p{max-width:36c
 .piasta{--wall:#ffca13;--on:#10243e;--trim:#10243e}.piasta .sign{font-family:Piasta;letter-spacing:-.04em}
 .hala{--wall:#10251f;--on:#a8c4ae;--trim:#5f7a63;--h2:1}.hala .sign{font-family:HalaGot;font-weight:600;font-size:calc(var(--h)*.2)}.hala .roof{height:66px;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .kantport{--wall:#1b35c9;--on:#f6bfae;--trim:#0d1a66}.kantport .sign{font-family:Kantport}.kantport .roof{height:40px;background:#0d1a66;border-top:9px solid #e2231a}
-.offcut{--wall:#f7aaca;--on:#171516;--trim:#e54923}.offcut .sign{font-family:Arial,'Liberation Sans',sans-serif;font-weight:900;letter-spacing:-.06em}.offcut .roof{height:72px;border-radius:50% 50% 0 0/100% 100% 0 0}
+.offcut{--wall:#f7aaca;--on:#171516;--trim:#e54923}.offcut .sign{font-family:Offcut;letter-spacing:-.05em}.offcut .roof{height:72px;border-radius:50% 50% 0 0/100% 100% 0 0}
 .osnova{--wall:#e4dccd;--on:#29241e;--trim:#7a624b}.osnova .sign{font-family:Osnova}.osnova .roof{height:16px;margin:0 -8px}
 .ziarnoswit{--wall:#993618;--on:#faf3e6;--trim:#382015}.ziarnoswit .sign{font-family:Ziarno;background:repeating-linear-gradient(90deg,#993618 0 9%,#7d2a11 9% 18%)}.ziarnoswit .roof{height:60px;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}.ziarnoswit .window{border-radius:50% 50% 0 0/34% 34% 0 0}
 .toriva{--wall:#bcead8;--on:#093f37;--trim:#093f37}.toriva .sign{font-family:Toriva;font-weight:700;letter-spacing:-.05em;font-size:calc(var(--h)*.145)}.toriva .roof{height:30px}
