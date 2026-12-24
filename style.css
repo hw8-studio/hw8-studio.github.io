@@ -39,7 +39,7 @@ h1{font-size:clamp(46px,6.3vw,104px);letter-spacing:-.012em}.sky p{max-width:36c
 
 .piasta{--wall:#ffca13;--on:#10243e;--trim:#10243e}.piasta .sign{font-family:Piasta;letter-spacing:-.04em}
 .hala{--wall:#10251f;--on:#a8c4ae;--trim:#5f7a63;--h2:1}.hala .sign{font-family:HalaGot;font-weight:600;font-size:calc(var(--h)*.2)}.hala .roof{height:66px;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.kantport{--wall:#111;--on:#c4fc37;--trim:#3b3b3b}.kantport .sign{font-family:Kantport}.kantport .roof{height:40px;background:#111;border-top:9px solid #c4fc37}
+.kantport{--wall:#1b35c9;--on:#f6bfae;--trim:#0d1a66}.kantport .sign{font-family:Kantport}.kantport .roof{height:40px;background:#0d1a66;border-top:9px solid #e2231a}
 .offcut{--wall:#f7aaca;--on:#171516;--trim:#e54923}.offcut .sign{font-family:Arial,'Liberation Sans',sans-serif;font-weight:900;letter-spacing:-.06em}.offcut .roof{height:72px;border-radius:50% 50% 0 0/100% 100% 0 0}
 .osnova{--wall:#e4dccd;--on:#29241e;--trim:#7a624b}.osnova .sign{font-family:Osnova}.osnova .roof{height:16px;margin:0 -8px}
 .ziarnoswit{--wall:#993618;--on:#faf3e6;--trim:#382015}.ziarnoswit .sign{font-family:Ziarno;background:repeating-linear-gradient(90deg,#993618 0 9%,#7d2a11 9% 18%)}.ziarnoswit .roof{height:60px;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}.ziarnoswit .window{border-radius:50% 50% 0 0/34% 34% 0 0}
