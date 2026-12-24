@@ -6,7 +6,7 @@
 @font-face{font-family:Piasta;src:url(fonts/anybody.woff2);font-weight:100 900}
 @font-face{font-family:Offcut;src:url(fonts/offcut.woff2)}
 @font-face{font-family:Kantport;src:url(fonts/kantport.woff2)}
-@font-face{font-family:Osnova;src:url(fonts/osnova.woff2)}
+@font-face{font-family:Osnova;src:url(fonts/unbounded.woff2);font-weight:200 900}
 @font-face{font-family:Fennivo;src:url(fonts/fennivo.woff2)}
 @font-face{font-family:Ziarno;src:url(fonts/ziarno-ext.woff2);unicode-range:U+0100-02AF}
 @font-face{font-family:Ziarno;src:url(fonts/ziarno.woff2);unicode-range:U+0000-00FF}
@@ -42,7 +42,7 @@ h1{font-size:clamp(46px,6.3vw,104px);letter-spacing:-.012em}.sky p{max-width:36c
 .hala{--wall:#10251f;--on:#a8c4ae;--trim:#5f7a63;--h2:1}.hala .sign{font-family:HalaGot;font-weight:600;font-size:calc(var(--h)*.2)}.hala .roof{height:66px;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .kantport{--wall:#1b35c9;--on:#f6bfae;--trim:#0d1a66}.kantport .sign{font-family:Kantport}.kantport .roof{height:40px;background:#0d1a66;border-top:9px solid #e2231a}
 .offcut{--wall:#f7aaca;--on:#171516;--trim:#e54923}.offcut .sign{font-family:Offcut;letter-spacing:-.05em}.offcut .roof{height:72px;border-radius:50% 50% 0 0/100% 100% 0 0}
-.osnova{--wall:#e4dccd;--on:#29241e;--trim:#7a624b}.osnova .sign{font-family:Osnova}.osnova .roof{height:16px;margin:0 -8px}
+.osnova{--wall:#c4ced4;--on:#26313a;--trim:#26313a}.osnova .sign{font-family:Osnova}.osnova .roof{height:16px;margin:0 -8px}
 .ziarnoswit{--wall:#993618;--on:#faf3e6;--trim:#382015}.ziarnoswit .sign{font-family:Ziarno;background:repeating-linear-gradient(90deg,#993618 0 9%,#7d2a11 9% 18%)}.ziarnoswit .roof{height:60px;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}.ziarnoswit .window{border-radius:50% 50% 0 0/34% 34% 0 0}
 .toriva{--wall:#bcead8;--on:#093f37;--trim:#093f37}.toriva .sign{font-family:Toriva;font-weight:700;letter-spacing:-.05em;font-size:calc(var(--h)*.145)}.toriva .roof{height:30px}
 .fennivo{--wall:#172321;--on:#a1ffcb;--trim:#a1ffcb}.fennivo .sign{font-family:Fennivo;letter-spacing:-.03em}.fennivo .roof{height:70px;background:#172321;clip-path:polygon(0 100%,0 45%,33% 0,33% 45%,66% 0,66% 45%,100% 0,100% 100%)}
