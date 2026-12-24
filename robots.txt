@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hw8-studio.github.io/sitemap.xml

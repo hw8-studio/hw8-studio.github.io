@@ -1,0 +1,44 @@
+<!doctype html><html lang=pl><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Piasta — serwis rowerowy</title>
+<style>
+body{margin:0;background:#ffca13;color:#10243e;display:grid;grid-template-columns:8vw 1fr 43%;font:18px 'IBM Plex Mono',monospace}address{writing-mode:vertical-rl;display:grid;place-items:center;border-left:2px solid;transform:rotate(180deg);font-style:normal}article{padding:3vw;overflow:hidden}h1,h2,output{font:bold 11vw/.96 'IBM Plex Sans Condensed',sans-serif;letter-spacing:-.05em;margin:0}svg{width:95%;transition:rotate .45s cubic-bezier(.2,.8,.2,1)}form{background:#fffcf1;margin:3vw 4vw 3vw 0;padding:3vw;border-top:10px solid;align-self:start}h2,output{font-size:4vw}label{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px dashed;cursor:pointer}input{width:22px;height:22px;accent-color:#10243e;margin:0}b{margin-left:auto}output{display:block;text-align:right}button{background:none;border:none;text-decoration:underline;font:inherit;color:inherit;cursor:pointer;padding:12px 0}@media(max-width:850px){body{display:block;font-size:15px}address{writing-mode:horizontal-tb;transform:none;padding:12px;border-bottom:2px solid}article{position:relative;padding:6vw}svg{position:absolute;width:44vw;right:-12vw;top:-3vw}h1{font-size:17vw}form{margin:0 4vw 5vw;padding:6vw}h2,output{font-size:10vw}}@media(prefers-reduced-motion:reduce){svg{transition:none}}
+
+body{display:block;position:relative;overflow-x:clip;min-height:100svh}
+address{writing-mode:horizontal-tb;transform:none;display:block;padding:18px 4vw;border:0;border-bottom:2px solid;text-align:right}
+article{position:absolute;inset:0;overflow:hidden;padding:0;pointer-events:none}
+h1,article p{position:absolute;z-index:1;left:4vw;padding-right:2vw}h1{background:#ffca13;padding-bottom:4.2vw;box-shadow:-4vw 0 0 #ffca13}
+h1{top:0;font-size:13vw}
+article p{top:12vw;margin:0;padding:6px 12px 6px 0;z-index:2}
+svg{position:absolute;top:-3vw;left:-4vw;width:85vw}
+form{position:relative;box-sizing:border-box;width:min(510px,45vw);margin:5vw 0 6vw 50vw;padding:32px 38px;transform:rotate(4deg);border:none;filter:drop-shadow(3px 8px 0 #30240036)}
+form:before{content:"";position:absolute;left:48%;top:12px;width:23px;height:23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb088,#ef4014 35%,#94240c);box-shadow:2px 4px 0 #472a2433}
+form:after{content:"";position:absolute;inset:100% 0 auto;height:9px;background:linear-gradient(135deg,#fffcf1 50%,transparent 51%) 0 0/16px 16px,linear-gradient(225deg,#fffcf1 50%,transparent 51%) 0 0/16px 16px}
+h2,output{font-size:52px}form p{margin:12px 0}
+@media(max-width:1000px){
+address{text-align:left;font-size:14px;padding:12px 4vw}
+svg{width:74vw;left:37vw;top:46px}
+h1{top:50px;font-size:19vw;padding-bottom:9vw}article p{top:calc(50px + 18vw)}
+form{width:min(86vw,500px);margin:calc(42vw + 30px) auto 40px;padding:32px 5vw 16px;transform:rotate(-3deg)}
+h2,output{font-size:38px}label{padding:12px 0;gap:8px}
+}
+</style>
+<address>Wrocław / Polna 8 · Pn–Pt 9–18</address>
+<article><h1>PIASTA</h1><p>Serwis rowerowy</p><svg viewBox="-210 -210 420 420" stroke="currentColor" fill="none"><circle r="190" stroke-width="26"/><circle r="170" stroke-width="5"/><circle r="23" stroke-width="6"/><g id="rim"></g><circle r="14" stroke-width="6"/></svg></article>
+<form><p>ROBOCIZNA · PLN</p><h2>Wycena</h2><div id="rows"></div><p style="display:flex;align-items:center;justify-content:space-between">Razem<output id="sum">0 zł</output></p><button type=reset>Wyczyść</button><p>Części liczymy osobno. Przyjdź z rowerem bez zapisów.</p></form>
+<script>
+// Two flanges offset by half a pitch. Opposite directions alternate on each flange.
+let drawing=''
+for(let side=0;side<2;side++){
+ drawing+='<g opacity="'+(side?1:.55)+'">'
+ for(let hole=0;hole<18;hole++){
+  const angle=20*hole+10*side
+  const offset=(hole%2?1:-1)*60
+  const x=23*Math.sin(offset*Math.PI/180)
+  drawing+='<g transform="rotate('+angle+')"><path stroke-width="1.45" d="M0 -170L'+x+' -11.5"/><path stroke-width="4" d="M0 -170L'+x*.05+' -162 M-6 -203h12"/><circle cx="'+x+'" cy="-11.5" r="1.9" fill="#ffca13"/></g>'
+ }
+ drawing+='</g>'
+}
+rim.innerHTML=drawing
+;['Wymiana dętki','Regulacja przerzutki','Centrowanie koła','Mycie napędu','Wymiana łańcucha'].forEach((a,i)=>{let v=[30,45,65,80,40][i];rows.innerHTML+='<label><input type=checkbox value='+v+'>'+a+'<b>'+v+'</b></label>'})
+function update(){let total=Array.from(document.querySelectorAll(':checked')).reduce((a,b)=>a+Number(b.value),0);document.querySelector('output').value=total+' zł';document.querySelector('svg').style.rotate=total+'deg'}
+document.onchange=update;document.forms[0].onreset=()=>setTimeout(update)
+</script><a href="../index.html" style="position:relative;z-index:9;display:block;padding:14px 5vw;background:#111;color:#fff;font:14px/1.4 sans-serif;text-align:center">Projekt koncepcyjny HW8 · fikcyjna marka</a></html>

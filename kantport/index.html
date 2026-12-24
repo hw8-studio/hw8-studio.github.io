@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="robots" content="noindex">
+    <title>KANTPORT — Barber shop · Gdańsk</title>
+    <meta
+      name="description"
+      content="Barber shop · Gdańsk. Umów wizytę online."
+    />
+    <meta property="og:image" content="img/0.webp" />
+    <meta property="og:title" content="KANTPORT — Barber shop · Gdańsk" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Przejdź do treści</a>
+    <header>
+      <strong>KANTPORT</strong>
+      <nav>
+        <a href="#s0">Cennik</a><a href="#s1">Ekipa</a><a href="#s2">Cięcia</a>
+      </nav>
+      <button data-action="book">Umów wizytę　↗</button>
+    </header>
+    <main id="content">
+      <section>
+        <div>
+          <span>Barber shop · Gdańsk</span>
+          <h1>KANTPORT</h1>
+          <article>
+            Strzyżenie i pielęgnacja brody na Wyspie Spichrzów. Od wtorku do
+            soboty.
+          </article>
+          <button data-action="book">Umów wizytę　↗</button>
+        </div>
+        <img width="623" height="623" src="img/0.webp" alt="Krótki crop" />
+      </section>
+      <aside aria-label="Usługi">
+        <button aria-label="Wstrzymaj przewijanie" data-action="pause">
+          Ⅱ
+        </button>
+        <div aria-hidden="true">
+          FADE　 /　 BUZZ CUT　 /　 BRODA　 /　 CLASSIC CUT　 /　 FADE　 /　
+          BUZZ CUT　 /　 BRODA　 /　 CLASSIC CUT　 /　 FADE　 /　 BUZZ CUT　 /　
+          BRODA　 /　 CLASSIC CUT　 /　 FADE　 /　 BUZZ CUT　 /　 BRODA　 /　
+          CLASSIC CUT　 /　 FADE　 /　 BUZZ CUT　 /　 BRODA　 /　 CLASSIC CUT　
+          /　 FADE　 /　 BUZZ CUT　 /　 BRODA　 /　 CLASSIC CUT　 /　
+        </div>
+      </aside>
+      <section id="s2">
+        <h2>Nasze cięcia</h2>
+        <figure>
+          <img src="img/1.webp" width="621" height="621" alt="Taper & curls" />
+          <figcaption>01　Taper & curls</figcaption>
+        </figure>
+        <figure>
+          <img src="img/n0.webp" width="621" height="621" alt="Buzz cut" />
+          <figcaption>02　Buzz cut</figcaption>
+        </figure>
+        <figure>
+          <img src="img/n1.webp" width="621" height="621" alt="Middle part" />
+          <figcaption>03　Middle part</figcaption>
+        </figure>
+        <figure>
+          <img src="img/3.webp" width="621" height="621" alt="Slick back" />
+          <figcaption>04　Slick back</figcaption>
+        </figure>
+        <figure>
+          <img src="img/n2.webp" width="621" height="621" alt="Pompadour" />
+          <figcaption>05　Pompadour</figcaption>
+        </figure>
+        <figure>
+          <img src="img/n3.webp" width="621" height="621" alt="Modern mullet" />
+          <figcaption>06　Modern mullet</figcaption>
+        </figure>
+      </section>
+      <section id="s0">
+        <h2>Cennik</h2>
+        <button data-book="0">
+          <span>Strzyżenie</span><span>45 min</span
+          ><span>100 zł ↗</span></button
+        ><button data-book="1">
+          <span>Trymowanie brody</span><span>30 min</span
+          ><span>70 zł ↗</span></button
+        ><button data-book="2">
+          <span>Włosy i broda</span><span>75 min</span
+          ><span>150 zł ↗</span></button
+        ><button data-book="3">
+          <span>Buzz cut</span><span>20 min</span><span>60 zł ↗</span>
+        </button>
+      </section>
+      <section id="s1">
+        <img src="img/2.webp" width="623" height="623" alt="Olek i Maks" />
+        <div>
+          <h2>Ekipa</h2>
+          <h3>Olek</h3>
+          Pracuje maszynką. Łączy krótki dół z teksturą na górze. Zapytaj go o
+          skin fade.
+          <h3>Maks</h3>
+          Najchętniej sięga po nożyczki. Układa dłuższe włosy i dobiera kształt
+          brody do linii szczęki.
+          <p><button data-action="book">Wybierz termin</button></p>
+        </div>
+      </section>
+      <section class="quotes">
+        <h2>Przykładowe opinie</h2>
+        <blockquote>
+          „Olek pokazał mi, jak ułożyć grzywkę samymi palcami. Rano wystarczą
+          dwie minuty.”
+          <p>Filip</p>
+        </blockquote>
+        <blockquote>
+          „Chciałem zapuścić brodę. Maks wyrównał tylko boki i zostawił długość
+          pod brodą.”
+          <p>Jan</p>
+        </blockquote>
+      </section>
+      <section class="gift">
+        <div>
+          <h2>Voucher na prezent</h2>
+          Do odbioru przy fotelu. Ważny przez pół roku na wszystkie usługi.
+          Wybierz kwotę, żeby zobaczyć projekt.
+        </div>
+        <div>
+          <h3>KANTPORT　 /　 <output id="valueCard">100</output> zł</h3>
+          <button data-value="100">100 zł</button>
+          <button data-value="150">150 zł</button>
+          <button data-value="200">200 zł</button>
+        </div>
+      </section>
+      <section>
+        <div>
+          <h2>Wyspa Spichrzów</h2>
+          Chmielna 8 · Gdańsk
+          <p>Wtorek – sobota<b>10–19</b></p>
+          <p>Niedziela i poniedziałek<b>Nieczynne</b></p>
+        </div>
+        <svg
+          viewBox="0 0 500 350"
+          role="img"
+          aria-label="Schemat dojścia przez Zielony Most do ulicy Chmielnej"
+        >
+          <rect width="500" height="350" fill="#303030" />
+          <path
+            d="M170 0L130 350M455 0L425 350"
+            stroke="#111"
+            stroke-width="76"
+          />
+          <path
+            d="M0 166H500M0 265H110M0 81H130M56 0V350M300 0L265 350M380 0L345 350M200 292H392"
+            fill="none"
+            stroke="#777"
+            stroke-width="9"
+          />
+          <path
+            d="M20 166H283L291 88"
+            fill="none"
+            stroke="#c4fc37"
+            stroke-width="6"
+          />
+          <circle cx="291" cy="88" r="13" fill="#c4fc37" />
+          <g fill="white" font-size="18">
+            <text x="12" y="146">Długi Targ</text>
+            <text x="101" y="199">Zielony Most</text>
+            <text x="310" y="88">KANTPORT</text>
+            <text x="294" y="250">Chmielna</text>
+            <text x="106" y="322">Motława</text>
+          </g>
+        </svg>
+      </section>
+    </main>
+    <footer>
+      <strong>KANTPORT</strong>Projekt koncepcyjny HW8 · fikcyjna marka<button
+        data-action="book"
+      >
+        Umów wizytę
+      </button>
+    </footer>
+    <dialog id="booking" aria-labelledby="title">
+      <button class="close" aria-label="Zamknij">×</button>
+      <h2 id="title">Umów wizytę</h2>
+      <div id="flow"></div>
+    </dialog>
+  </body>
+</html>
