@@ -158,16 +158,37 @@ let b=document.createElement('button');b.textContent=name;let [u,v]=[[50,93],[37
 b.style.left=u+'%';b.style.top=v+'%'
 b.onclick=()=>jump(i);document.querySelector('article').append(b)})
 prev.onclick=()=>jump(spot.selectedIndex-1);next.onclick=()=>jump(spot.selectedIndex+1);spot.onchange=()=>jump(+spot.value);jump(0)
-onresize=()=>{c.aspect=innerWidth/innerHeight;c.fov=c.aspect<1?82:63;c.updateProjectionMatrix();r.setPixelRatio(Math.min(1.6,devicePixelRatio,Math.sqrt(2100000/innerWidth/innerHeight)));r.setSize(innerWidth,innerHeight);dirty=true};onresize()
-onkeydown=e=>keys[e.code]=1;onkeyup=e=>keys[e.code]=0;onblur=()=>{keys={};dx=dz=0}
+function resizeView(){
+ const w=window.visualViewport?.width||innerWidth,h=window.visualViewport?.height||innerHeight
+ document.documentElement.style.setProperty('--view-height',h+'px')
+ c.aspect=w/h;c.fov=c.aspect<1?82:63;c.updateProjectionMatrix()
+ r.setPixelRatio(Math.min(1.6,devicePixelRatio,Math.sqrt(2100000/w/h)))
+ r.setSize(w,h);dirty=true
+}
+window.visualViewport?.addEventListener('resize',resizeView)
+onresize=resizeView;resizeView()
+onkeydown=e=>keys[e.code]=1;onkeyup=e=>keys[e.code]=0;onblur=()=>{keys={}}
 for(let el of [stick,r.domElement]){
-let a,b
-el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);a=e.clientX;b=e.clientY}
-el.onpointermove=e=>{if(!el.hasPointerCapture(e.pointerId))return
+let a,b,active=null
+for(const type of ['touchstart','touchmove'])
+ el.addEventListener(type,e=>e.preventDefault(),{passive:false})
+el.onpointerdown=e=>{
+ if(active!==null)return
+ if(el!==stick && e.pointerType==='touch' && (e.clientX<24 || e.clientX>el.clientWidth-24))return
+ el.setPointerCapture(e.pointerId);active=e.pointerId;a=e.clientX;b=e.clientY
+}
+el.onpointermove=e=>{if(active!==e.pointerId || !el.hasPointerCapture(active))return
 let x=e.clientX-a,y=e.clientY-b
 if(el===stick){let l=Math.max(32,Math.hypot(x,y));dx=x/l;dz=y/l;stick.firstChild.style.transform='translate('+dx*30+'px,'+dz*30+'px)'}
 else{yaw-=x*.004;pitch=T.MathUtils.clamp(pitch-y*.004,-1,1);a+=x;b+=y;dirty=true}}
-el.onlostpointercapture=()=>{if(el===stick){dx=dz=0;stick.firstChild.style.transform=''}}}
+function reset(){
+ active=null
+ if(el===stick){dx=dz=0;stick.firstChild.style.transform=''}
+}
+el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{if(active===e.pointerId)reset()}
+window.addEventListener('blur',reset)
+document.addEventListener('visibilitychange',()=>{if(document.hidden){keys={};reset()}})
+}
 function clear(x,z){return Math.abs(x)<7.62&&z>.38&&z<15.68&&!blocks.some(([a,b,w,d])=>Math.abs(x-a)<w/2+.24&&Math.abs(z-b)<d/2+.24)}
 for(let [x,z] of [[-1.6,9.5],[3,4],[-3,3],[6,3]]){let lamp=new T.PointLight(0xfff4dd,5,6);lamp.position.set(x,3.32,z);s.add(lamp)}
 let last=0
