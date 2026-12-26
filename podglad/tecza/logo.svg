@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+<style>
+@keyframes join{from{transform:translateY(-28px) scaleY(.04);opacity:0}to{transform:none;opacity:1}}
+@keyframes rise{from{transform:translateY(12px);opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+path{transform-origin:200px 78px;animation:join .78s cubic-bezier(.2,.8,.25,1) both}
+g:nth-of-type(2) path{animation-delay:.11s}g:nth-of-type(3) path{animation-delay:.22s}g:nth-of-type(4) path{animation-delay:.33s}
+text{animation:rise .75s .42s both}text:last-child{animation-delay:.57s}}
+</style>
+<g fill="none" stroke="#efcf98" stroke-width="4" stroke-linecap="round">
+<g><path d="M182 60V33a18 18 0 0 1 36 0v9q0 18-18 18"/></g>
+<g transform="rotate(90 200 78)"><path d="M182 60V33a18 18 0 0 1 36 0v9q0 18-18 18"/></g>
+<g transform="rotate(180 200 78)"><path d="M182 60V33a18 18 0 0 1 36 0v9q0 18-18 18"/></g>
+<g transform="rotate(270 200 78)"><path d="M182 60V33a18 18 0 0 1 36 0v9q0 18-18 18"/></g>
+</g>
+<g text-anchor="middle" fill="#fff9eb"><text x="200" y="195" font-family="Georgia,serif" font-size="54">Centrum</text><text x="204" y="229" font-family="Arial,sans-serif" font-size="14" letter-spacing="8">MEDYCZNE</text></g>
+</svg>
