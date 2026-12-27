@@ -139,8 +139,10 @@ film.addEventListener('touchcancel',()=>swipe=null,{passive:true})
 film.addEventListener('touchend',e=>{
  if(!swipe||inside)return
  const t=e.changedTouches[0],dx=t.clientX-swipe[0],dy=t.clientY-swipe[1];swipe=null
- if(Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy)*1.4)return
- const next=chapter+(dx<0?1:-1)
+ // При «Уменьшении движения» кадры не летят за пальцем, поэтому свайп вверх тоже сразу меняет главу
+ const side=Math.abs(dx)>=Math.abs(dy)*1.4,d=side?dx:reduce.matches?dy:0
+ if(Math.abs(d)<44)return
+ const next=chapter+(d<0?1:-1)
  if(next>7)enter();else if(next>=0)seek(chapters[next][2])
 },{passive:true})
 mobile.onchange=load;reduce.onchange=wake;onresize=resize;onscroll=scrollStory

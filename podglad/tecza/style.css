@@ -24,9 +24,11 @@ aside{bottom:1.6%;font-size:11px;color:#e3e7df;text-align:center}
 iframe{opacity:0;pointer-events:none;transition:opacity .55s,transform 0s .55s}
 /* Загруженный холл ждёт за экраном, иначе Safari на айфоне может отдать ему свайпы. До загрузки прятать нельзя: Safari её тормозит */
 iframe.ready{transform:translateY(-110%)}
+main{z-index:2}iframe{z-index:1}.inside iframe{z-index:3}
 .inside{overflow:hidden}
 .inside iframe{opacity:1;pointer-events:auto;transform:none;transition:opacity .55s}
 main,canvas{touch-action:pan-y}
+@media(prefers-reduced-motion:reduce){main,main *{touch-action:none!important}}
 @font-face{font-family:Manrope;src:url(Manrope.ttf);font-weight:200 800;font-display:swap}
 strong{font-weight:700;color:#123e3c;background:#fffdf6f2;border-radius:40px;padding:4px 19px 4px 8px;font-size:21px;gap:6px}
 strong g{stroke:#a47738}
