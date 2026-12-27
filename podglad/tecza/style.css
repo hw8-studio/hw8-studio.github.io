@@ -21,9 +21,12 @@ nav button:before{content:"";width:100%;height:2px;background:linear-gradient(to
 nav button:hover:before{height:4px}
 b{font:12px Manrope,sans-serif;letter-spacing:.05em}
 aside{bottom:1.6%;font-size:11px;color:#e3e7df;text-align:center}
-iframe{opacity:0;pointer-events:none;transition:opacity .55s}
+iframe{opacity:0;pointer-events:none;transition:opacity .55s,transform 0s .55s}
+/* Загруженный холл ждёт за экраном, иначе Safari на айфоне может отдать ему свайпы. До загрузки прятать нельзя: Safari её тормозит */
+iframe.ready{transform:translateY(-110%)}
 .inside{overflow:hidden}
-.inside iframe{opacity:1;pointer-events:auto}
+.inside iframe{opacity:1;pointer-events:auto;transform:none;transition:opacity .55s}
+main,canvas{touch-action:pan-y}
 @font-face{font-family:Manrope;src:url(Manrope.ttf);font-weight:200 800;font-display:swap}
 strong{font-weight:700;color:#123e3c;background:#fffdf6f2;border-radius:40px;padding:4px 19px 4px 8px;font-size:21px;gap:6px}
 strong g{stroke:#a47738}

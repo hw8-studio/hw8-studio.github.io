@@ -27,15 +27,15 @@ let ready=false,pending=false,inside=false,failed=false,doorTimer
 function enter(){
  if(failed)return
  if(!ready){pending=true;go.firstChild.nodeValue='Ładowanie… ';return}
- pending=false;inside=true;document.body.classList.add('inside')
+ pending=false;inside=true;document.body.classList.add('inside');hall.contentDocument.documentElement.classList.remove('idle')
  $('main').inert=true;hall.inert=false;hall.contentWindow.focus()
 }
 window.returnToStory=()=>{
- inside=false;hall.inert=true;$('main').inert=false;document.body.classList.remove('inside')
+ inside=false;hall.inert=true;hall.contentDocument.documentElement.classList.add('idle');$('main').inert=false;document.body.classList.remove('inside')
  if(scrollY>=max()-2)scrollTo(0,max()*.965)
  window.focus()
 }
-window.hallReady=()=>{ready=true;go.firstChild.nodeValue='Przejdź do spaceru ';if(pending)enter()}
+window.hallReady=()=>{ready=true;hall.classList.add('ready');go.firstChild.nodeValue='Przejdź do spaceru ';if(pending)enter()}
 window.hallError=()=>{failed=true;go.textContent='Spacer niedostępny · WebGL 2'}
 go.onclick=enter
 down.onclick=()=>chapter===7?enter():seek(chapters[chapter+1][2])
@@ -131,5 +131,17 @@ function resize(){
  const d=Math.min(1.6,devicePixelRatio)
  canvas.width=innerWidth*d;canvas.height=innerHeight*d;painted=-1;scrollStory()
 }
+// Свайп вбок ведёт к соседней главе, вверх и вниз остаётся обычная прокрутка
+let swipe
+const film=$('main')
+film.addEventListener('touchstart',e=>{const t=e.touches[0];swipe=e.touches.length===1?[t.clientX,t.clientY]:null},{passive:true})
+film.addEventListener('touchcancel',()=>swipe=null,{passive:true})
+film.addEventListener('touchend',e=>{
+ if(!swipe||inside)return
+ const t=e.changedTouches[0],dx=t.clientX-swipe[0],dy=t.clientY-swipe[1];swipe=null
+ if(Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy)*1.4)return
+ const next=chapter+(dx<0?1:-1)
+ if(next>7)enter();else if(next>=0)seek(chapters[next][2])
+},{passive:true})
 mobile.onchange=load;reduce.onchange=wake;onresize=resize;onscroll=scrollStory
 load();resize()
