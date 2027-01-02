@@ -41,3 +41,28 @@ form.onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true
  const tr=el('tr');[now,who,what,'oddzwonić'].forEach(x=>tr.append(el('td','',x)));sheet.prepend(tr);while(sheet.children.length>4)sheet.lastChild.remove();await wait(700)
  const r=el('li','reply');r.append(el('b','','Odpowiedź do klienta'),el('span','','Cześć '+who+', mamy Twoje zapytanie. Odezwiemy się dziś.'),el('small','',now));phone.prepend(r);while(phone.children.length>3)phone.lastChild.remove()
  $('#demostat').textContent='Zapytanie trafiło na telefon i do arkusza, a klient dostał odpowiedź.';await wait(500);b.textContent='Wyślij jeszcze raz';busy=false}
+
+// Przy każdej witrynie dopiero z bliska pojawia się jej plakat i źródło filmu.
+const films=new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(!isIntersecting)continue
+  films.unobserve(target)
+  target.poster=target.dataset.poster
+  target.preload="metadata"
+  target.src=target.dataset.src
+ }
+},{rootMargin:'120px'})
+document.querySelectorAll('#pracownie video').forEach(video=>films.observe(video))
+
+const lesson=$('.lesson-player video')
+const lessons=[...document.querySelectorAll('[data-lesson]')]
+lessons.forEach(button=>button.addEventListener('click',()=>{
+ if(button.getAttribute('aria-pressed')==='true')return
+ const n=button.dataset.lesson
+ lesson.pause()
+ lesson.muted=true
+ lesson.poster=lesson.dataset.poster='media/lekcja'+n+'.webp'
+ lesson.src=lesson.dataset.src='media/lekcja'+n+'.mp4'
+ lesson.setAttribute('aria-label','Lekcja '+n)
+ lessons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+}))

@@ -50,6 +50,8 @@
 <div class="walk"><h3>Tu jeszcze nikogo nie ma</h3><p>Powiedz, czym się zajmujesz, a wymyślimy szyld.</p></div></article>
 </div><div class="arrows"><button type="button" data-go="-1" aria-label="Poprzednia witryna">←</button><button type="button" data-go="1" aria-label="Następna witryna">→</button><p>Firmy na tej ulicy są zmyślone, a budynek Tęcza to nasza koncepcja, nie zlecenie. Strony działają naprawdę, można wejść do każdej.</p></div></div></section>
 
+<a class="side-street" href="#pracownie">Więcej prac <span aria-hidden="true">↘</span></a>
+
 <section id="cennik"><h2>Ile to kosztuje</h2>
 <div class="price main rise"><h3>Strona jednostronicowa</h3><p>Cała firma w jednym miejscu: oferta, ceny, zdjęcia, mapa, kontakt. Do sześciu części, formularz albo przycisk do telefonu, podstawowe ustawienia pod Google i dwie rundy poprawek.</p><strong><span data-count="1200">1200</span> zł<small>pierwsze trzy firmy, za opinię i zgodę na pokazanie strony. Potem od 1800 zł.</small></strong></div>
 <div class="price rise"><h3>Strona z podstronami</h3><p>Osobne miejsca na usługi, realizacje, zespół, drugi język albo katalog produktów.</p><strong>wycena<small>po krótkiej rozmowie, zanim cokolwiek zapłacisz</small></strong></div>
@@ -62,6 +64,29 @@
 <div class="phone" aria-label="Telefon właściciela"><time>Telefon właściciela</time><ol></ol></div>
 <div class="sheet"><table><caption>Arkusz „Zapytania”</caption><thead><tr><th>Godzina</th><th>Kto</th><th>Sprawa</th><th>Status</th></tr></thead><tbody><tr><td>9:12</td><td>Marek</td><td>Wymiana dętki</td><td>gotowe</td></tr></tbody></table></div></div>
 <p class="more">Tak samo ustawimy przypomnienie dzień przed wizytą, odpowiedzi na powtarzające się pytania i prośbę o opinię po usłudze.</p></section>
+
+<section id="pracownie" aria-label="Więcej prac">
+<article class="workroom cabin-room" aria-labelledby="domek-title">
+  <div class="cabin-sign"><p class="work-kind">Konfigurator domku · koncepcja · PL i EN</p><h3 id="domek-title">Ustaw swój domek</h3><p class="work-desc">Klient wybiera wymiary domku, okna i drzwi. Sprzedawca od razu pokazuje cenę tej wersji.</p><a class="work-link" href="domek/index.html">Otwórz konfigurator <span aria-hidden="true">↗</span></a></div>
+  <a class="cabin-window" href="domek/index.html" aria-label="Otwórz konfigurator domku"><img src="media/domek.webp" width="1360" height="850" loading="lazy" decoding="async" alt="Drewniany domek w konfiguratorze"></a>
+</article>
+<article class="workroom assembly-room" aria-labelledby="montaz-title">
+  <div class="assembly-sign"><p class="work-kind">Animacja montażu · przykład poglądowy, nie zlecenie</p><h3 id="montaz-title">Montaż szklanej balustrady</h3><p class="work-desc">Widz przez 17 sekund śledzi montaż szklanej balustrady krok po kroku. Firma może pokazać rozłożone części i przekrój mocowania.</p></div>
+  <div class="assembly-screen"><video aria-label="Montaż szklanej balustrady" controls muted playsinline preload="none" data-src="media/montaz.mp4" data-poster="media/montaz.webp"></video></div>
+</article>
+<article class="workroom bot-room" aria-labelledby="bot-title">
+  <div class="bot-sign"><p class="work-kind">Bot do zapisów · demo</p><h3 id="bot-title">Pół Tonu</h3><p class="work-desc">Klientka pisze w nocy, a bot podaje cenę, proponuje godzinę i zbiera zgłoszenie. Salon rano dostaje zgłoszenie do potwierdzenia.</p></div>
+  <div class="bot-screen"><video aria-label="Pokaz bota Pół Tonu" controls muted playsinline preload="none" data-src="media/bot.mp4" data-poster="media/bot.webp"></video></div>
+</article>
+<article class="workroom lessons-room" aria-labelledby="lekcje-title">
+  <div class="lesson-sign"><p class="work-kind">Seria animowana · projekt własny</p><h3 id="lekcje-title">Błędy na stronach</h3><p class="work-desc">Widz w pół minuty rozumie jeden błąd na stronie i widzi, jak go naprawić. Firma może tak samo wyjaśniać swoje usługi, z własnym bohaterem.</p></div>
+  <div class="lesson-player"><video aria-label="Lekcja 01" controls muted playsinline preload="none" data-src="media/lekcja01.mp4" data-poster="media/lekcja01.webp"></video>
+    <div class="lesson-picker" role="group" aria-label="Wybierz lekcję">
+      <button type="button" data-lesson="01" aria-pressed="true">Lekcja 01</button><button type="button" data-lesson="02" aria-pressed="false">Lekcja 02</button><button type="button" data-lesson="03" aria-pressed="false">Lekcja 03</button><button type="button" data-lesson="04" aria-pressed="false">Lekcja 04</button>
+    </div>
+  </div>
+</article>
+</section>
 
 <section id="pytania"><h2>Zanim napiszesz</h2><div>
 <details open><summary>Kim jesteście?</summary><p>HW8 Heavy Weight to mała, niezależna pracownia ze Śląska. Projektujemy strony i automatyzacje pod jedną marką, pracujemy zdalnie. Nie jesteśmy zarejestrowaną firmą, więc umowę podpisujesz z konkretną osobą, z imienia i nazwiska.</p></details>
